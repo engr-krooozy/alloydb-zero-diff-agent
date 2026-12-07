@@ -1,0 +1,27 @@
+services:
+  postgres18:
+    image: pgvector/pgvector:pg18
+    container_name: payguard-stock-pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: payguard
+    ports:
+      - "5432:5432"
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=256MB"
+      - "-c"
+      - "work_mem=16MB"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d payguard"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - pg18_data:/var/lib/postgresql/data
+
+volumes:
+  pg18_data:
